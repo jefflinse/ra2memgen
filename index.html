@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RED ALERT 2 // MEME COMMAND</title>
+  <meta name="description" content="A Red Alert 2 themed meme generator. Comrade, deploy the meme.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,5 61,38 95,38 68,59 79,92 50,71 21,92 32,59 5,38 39,38' fill='%23d21f2b'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- Mission briefing modal (first visit) -->
+  <div id="briefing" class="briefing-overlay" hidden>
+    <div class="briefing-box">
+      <div class="briefing-header">
+        <span class="briefing-star">★</span>
+        SOVIET HIGH COMMAND — PRIORITY BRIEFING
+        <span class="briefing-star">★</span>
+      </div>
+      <div class="briefing-body">
+        <p>COMRADE,</p>
+        <p>Our propaganda ministry reports a critical shortage of memes on the
+        eastern front. Morale is falling. The enemy is using our memes against
+        us. This must end.</p>
+        <p class="briefing-objectives">
+          OBJECTIVES:<br>
+          1. SELECT a combat template from the arsenal.<br>
+          2. ENTER caption text for the top and bottom zones.<br>
+          3. DEPLOY the meme to the front lines.<br>
+          4. OPTIONAL: RANDOMIZE for field-tested propaganda.
+        </p>
+        <p>Dismissal is not an option. Accept your duty.</p>
+      </div>
+      <div class="briefing-footer">
+        <button id="briefing-accept" class="btn btn-accept">ACCEPT MISSION</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="header-star" aria-hidden="true">★</span>
+      <div class="header-titles">
+        <h1 class="header-title">RED ALERT 2</h1>
+        <div class="header-subtitle">MEME COMMAND // SOVIET PROPAGANDA MINISTRY</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button id="btn-sound" class="btn btn-icon" title="Toggle sound effects" aria-pressed="true">♪ SFX: ON</button>
+      <button id="btn-voice" class="btn btn-icon" title="Toggle spoken unit voices" aria-pressed="false">🗣 VOICE: OFF</button>
+      <button id="btn-briefing" class="btn btn-icon" title="Re-read mission briefing">? BRIEFING</button>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- Template arsenal -->
+    <section class="panel panel-templates" aria-label="Template arsenal">
+      <div class="panel-header">ARSENAL // TEMPLATES</div>
+      <div id="template-grid" class="template-grid"></div>
+      <div class="panel-header panel-header-sub">FIELD-TESTED PROPAGANDA</div>
+      <div id="quote-chips" class="quote-chips"></div>
+    </section>
+
+    <!-- Preview -->
+    <section class="panel panel-preview" aria-label="Meme preview">
+      <div class="panel-header">BATTLEFIELD FEED</div>
+      <div class="preview-wrap">
+        <div id="crt" class="crt-frame">
+          <canvas id="meme-canvas" width="1200" height="900"></canvas>
+          <div class="crt-scanlines" aria-hidden="true"></div>
+          <div class="crt-vignette" aria-hidden="true"></div>
+        </div>
+        <div class="preview-status">
+          <span id="status-text" class="status-text" role="status">SELECT A TEMPLATE, COMRADE</span>
+          <label class="crt-toggle">
+            <input type="checkbox" id="chk-crt" checked>
+            <span>CRT</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="panel panel-controls" aria-label="Meme controls">
+      <div class="panel-header">PROPAGANDA CONTROLS</div>
+
+      <div class="control-group">
+        <label class="control-label" for="input-top">TOP CAPTION</label>
+        <input id="input-top" class="text-input" type="text" maxlength="120"
+               placeholder="e.g. WHEN THE ENEMY HAS ANTI-AIR" autocomplete="off">
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="input-bottom">BOTTOM CAPTION</label>
+        <input id="input-bottom" class="text-input" type="text" maxlength="120"
+               placeholder="e.g. KIROV REPORTING" autocomplete="off">
+      </div>
+
+      <div class="control-group control-row">
+        <div class="control-col">
+          <label class="control-label" for="range-size">TEXT SIZE <span id="size-value">72</span>px</label>
+          <input id="range-size" type="range" min="28" max="130" value="72">
+        </div>
+        <div class="control-col">
+          <span class="control-label">TEXT COLOR</span>
+          <div class="swatches" role="radiogroup" aria-label="Text color">
+            <button class="swatch swatch-white active" data-color="#ffffff" role="radio" aria-checked="true" title="White"></button>
+            <button class="swatch swatch-red" data-color="#ff2a2a" role="radio" aria-checked="false" title="Soviet red"></button>
+            <button class="swatch swatch-gold" data-color="#ffd24a" role="radio" aria-checked="false" title="Gold"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-group control-row">
+        <label class="checkbox-row">
+          <input type="checkbox" id="chk-uppercase" checked>
+          <span>UPPERCASE</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="chk-outline" checked>
+          <span>OUTLINE</span>
+        </label>
+      </div>
+
+      <div class="control-actions">
+        <button id="btn-random" class="btn btn-action">🎲 RANDOM DEPLOYMENT</button>
+        <button id="btn-clear" class="btn btn-action btn-ghost">✕ CLEAR TEXT</button>
+      </div>
+
+      <div class="control-actions">
+        <button id="btn-download" class="btn btn-deploy">⬇ DEPLOY MEME (PNG)</button>
+        <button id="btn-copy" class="btn btn-action">⧉ COPY</button>
+      </div>
+
+      <div class="control-note">
+        All templates are original procedural art inspired by Red Alert 2.
+        Not affiliated with EA. For the Motherland of memes.
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker-track"></div>
+  </footer>
+
+  <script src="templates.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
