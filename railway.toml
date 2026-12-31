@@ -1,0 +1,20 @@
+# Railway service configuration for the memegen static site.
+#
+# Adapted from the chess example (estoria-examples/chess): same DOCKERFILE
+# builder, healthcheck and restart policy. Two deliberate differences:
+#
+# 1. No watchPatterns filter. The chess example filters because it shares a
+#    repository with sibling examples; this is a standalone repository, so
+#    every push to the tracked branch should redeploy.
+# 2. The Dockerfile serves static files with nginx and listens on $PORT,
+#    which the platform injects. There is no build step beyond copying files.
+#
+# This repository is self-contained, so unlike the chess example there is no
+# Root Directory setting to configure in the dashboard.
+
+[build]
+builder = "DOCKERFILE"
+
+[deploy]
+healthcheckPath = "/"
+restartPolicyType = "ON_FAILURE"

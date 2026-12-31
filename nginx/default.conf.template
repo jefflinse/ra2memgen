@@ -1,0 +1,24 @@
+# Rendered by the nginx entrypoint at container start: ${PORT} is replaced
+# with the environment variable of the same name. nginx runtime variables
+# such as $uri are not environment variables, so envsubst leaves them alone.
+
+server {
+    listen ${PORT};
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    gzip on;
+    gzip_types text/css application/javascript image/svg+xml;
+    gzip_min_length 256;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    location ~* \.(css|js|svg)$ {
+        expires 7d;
+        add_header Cache-Control "public";
+    }
+}
